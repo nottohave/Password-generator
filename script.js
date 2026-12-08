@@ -1,10 +1,5 @@
 
 
-// make 4 button events 
-// when the button is checked, change color of the div meter to yellow
-// when three button is checked, display the word medium 
-
-
 document.addEventListener('DOMContentLoaded', () => {
   const btn_uppercase = document.getElementById("uppercase-letter");
   const meter_1 = document.querySelector(".meter-1");
@@ -208,16 +203,12 @@ function uppercaseLowercaseNumbersSymbols(length) {
 
 }
 
-// generaterandomletters(5);
-
 
   btn_uppercase.addEventListener("change" , (event) => {
 
    if (btn_uppercase.checked) {
-    console.log("You checked the box")
     meter_1.style.background = "var(--yellow-300-)"
    } else {
-    console.log("box off")
     meter_1.style.background = ""
    }
   })
@@ -225,10 +216,8 @@ function uppercaseLowercaseNumbersSymbols(length) {
   btn_lowercase.addEventListener("change" , (event) => {
 
    if (btn_lowercase.checked) {
-    console.log("You checked the box")
     meter_2.style.background = "var(--yellow-300-)"
    } else {
-    console.log("box off")
     meter_2.style.background = ""
    }
   })
@@ -236,15 +225,12 @@ function uppercaseLowercaseNumbersSymbols(length) {
   btn_numbers.addEventListener("change" , (event) => {
 
    if (btn_numbers.checked) {
-    console.log("You checked the box")
     meter_3.style.background = "var(--yellow-300-)"
    } else {
-    console.log("box off")
     meter_3.style.background = ""
    }
 
     if (btn_lowercase.checked && btn_uppercase.checked && btn_numbers.checked ) {
-      console.log("medium");
       medium.style.display = "unset";
     } else {
      medium.style.display = "none";
@@ -255,10 +241,8 @@ function uppercaseLowercaseNumbersSymbols(length) {
   btn_symbols.addEventListener("change" , (event) => {
 
    if (btn_symbols.checked) {
-    console.log("You checked the box")
     meter_4.style.background = "var(--yellow-300-)"
    } else {
-    console.log("box off")
     meter_4.style.background = ""
    }
 
@@ -276,79 +260,66 @@ function uppercaseLowercaseNumbersSymbols(length) {
    zero.innerHTML = slider_value.value;
    const slider_length = zero.innerHTML;
 
+   return slider_length;
+  })
+
   btn_generate.addEventListener("click", (event) => {
+    if (slider_value.value == 0) {
+     alert("Please select a character length greater than 0");
+    }
     
     if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
-     console.log("uppercase lowercase numbers symbols");
-     password_code.innerHTML = uppercaseLowercaseNumbersSymbols(slider_length);
+     password_code.innerHTML = uppercaseLowercaseNumbersSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
-     console.log("lowercase numbers symbols")
-     password_code.innerHTML = lowercaseNumbersSymbols(slider_length);
+     password_code.innerHTML = lowercaseNumbersSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     }
     
     else if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked) {
-     console.log("uppercase lowercase numbers")    
-     password_code.innerHTML = uppercaseLowercaseNumbers(slider_length);
+     password_code.innerHTML = uppercaseLowercaseNumbers(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     }
 
     else if (btn_uppercase.checked && btn_lowercase.checked) {
-     console.log("Uppercase and lowercase are checked");
-     password_code.innerHTML = uppercaseAndLowercase(slider_length);
+     password_code.innerHTML = uppercaseAndLowercase(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked && btn_numbers.checked) {
-     console.log("uppercase and numbers are checked.")
-     password_code.innerHTML = uppercaseAndNumbers(slider_length);
+     password_code.innerHTML = uppercaseAndNumbers(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked && btn_symbols.checked) {
-     console.log("uppercase and symbols are checked.")
-     password_code.innerHTML = uppercaseAndSymbols(slider_length);
+     password_code.innerHTML = uppercaseAndSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_lowercase.checked && btn_numbers.checked) {
-     console.log("lowercase and numbers are checked.")
-     password_code.innerHTML = lowercaseAndNumbers(slider_length);
+     password_code.innerHTML = lowercaseAndNumbers(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_lowercase.checked && btn_symbols.checked) {
-     console.log("lowercase and symbols are checked.")
-     password_code.innerHTML = lowercaseAndSymbols(slider_length);
+     password_code.innerHTML = lowercaseAndSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_numbers.checked && btn_symbols.checked) {
-     console.log("numbers and symbols are checked.")
-     password_code.innerHTML = numbersAndSymbols(slider_length);
+     password_code.innerHTML = numbersAndSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked) {
-     console.log("uppercase is checked");
-     password_code.innerHTML = uppercase(slider_length);
+     password_code.innerHTML = uppercase(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
      
     } else if (btn_lowercase.checked) {
-     console.log("lowercase is checked");
-     password_code.innerHTML = lowercase(slider_length);
-     console.log(lowercase(slider_length))
-     console.log(slider_length)
+     password_code.innerHTML = lowercase(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_numbers.checked) {
-     console.log("number is checked");
-     password_code.innerHTML = numbers(slider_length)
-     console.log(numbers(slider_length))
-     console.log(slider_length)
+     password_code.innerHTML = numbers(slider_value.value)
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_symbols.checked) {
-     console.log("symbols is checked");
-     password_code.innerHTML = symbols(slider_length)
-     console.log(symbols(slider_length))
-     console.log(slider_length)
+     password_code.innerHTML = symbols(slider_value.value)
      password_code.style.color = "var(--grey-200-)";
 
     } 
@@ -359,30 +330,22 @@ function uppercaseLowercaseNumbersSymbols(length) {
 
    icon_copy.addEventListener("click", () => {
     const password_code_array = password_code.innerHTML;
-    navigator.clipboard.writeText(password_code_array);
-    console.log("Copied.")
-    console.log(password_code.innerHTML)
+    iconCopy(password_code_array);
+    // navigator.clipboard.writeText(password_code_array);
 
    })
 
-  // make the generate button when uppercase is checked
-  // make the generate button when lowercase is checked
-  // make the generate button when numbers is checked
-  // make the generate button when symbols is checked
-  // generate result when under uppercase and lowercase are checked
-  // generate result when under uppercase and numbers are checked
-  // generate result when under uppercase and symbols are checked
-    // generate result when under lowercase and numbers are checked
-  // generate result when under lowercase and symbols are checked
-    // generate result when under numbers and symbols are checked
-  // generate result when under uppercase, lowercase and numbers are checked
-  // generate result when under lowercase, numbers and symbols are checked
-  // generate result when all four conditions are checked
-  // copy the result
+  async function iconCopy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      icon_copy.style.color = "var(--yellow-300-)";
+    } catch (err) {
+      console.error("Failed to copy text: ", err);
+    }
+  } 
 
 
-
-  })
+  
 
 
 
