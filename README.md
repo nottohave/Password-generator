@@ -86,7 +86,16 @@ To see how you can add code snippets, see below:
 }
 ```
 ```js
-  navigator.clipboard.writeText(password_code_array);
+// This helps to catch an error if the deliver copy promise fail
+  async function iconCopy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      icon_copy.style.color = "var(--yellow-300-)";
+    } catch (err) {
+      console.error("Failed to copy text: ", err);
+    }
+
+
 ```
 
 If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
