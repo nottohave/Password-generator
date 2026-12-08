@@ -63,14 +63,16 @@ To see how you can add code snippets, see below:
 - I learnt to style the copy image and add eventlistener to it. Then I learnt how to make it copy the password code when user clicked on the image.
 
 ```html
+<!-- character length and aria label are added -->
 <div class="slider-bar">
-  <input type="range" name="character-length" id="character-length" min="0" max="20" value="0" step="10">
+    <input type="range" name="character-length" aria-label="character length slider" id="character-length" min="0" max="20" value="0" step="1">
 </div>
 
+<!-- Form study accessibility -->
 <ul class="password-character">
   <li>
-    <input type="checkbox" name="uppercase-letter" id="uppercase-letter">
-    <label for="uppercase-letter">Include Uppercase Letters</label>
+    <input type="checkbox" name="numbers" id="numbers">
+    <label for="numbers">Include Numbers</label>
   </li>
 ```
 ```css
