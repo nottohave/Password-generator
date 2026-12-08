@@ -255,10 +255,10 @@ function uppercaseLowercaseNumbersSymbols(length) {
   // get the slider value for the password
   const slider_value = document.querySelector("#character-length");
 
-  slider_value.addEventListener("click", (event) => {
+  slider_value.addEventListener("input", (event) => {
    const zero = document.querySelector(".zero");
-   zero.innerHTML = slider_value.value;
-   const slider_length = zero.innerHTML;
+   zero.textContent = slider_value.value;
+   const slider_length = zero.textContent;
 
    return slider_length;
   })
@@ -269,57 +269,57 @@ function uppercaseLowercaseNumbersSymbols(length) {
     }
     
     if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
-     password_code.innerHTML = uppercaseLowercaseNumbersSymbols(slider_value.value);
+     password_code.textContent = uppercaseLowercaseNumbersSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
-     password_code.innerHTML = lowercaseNumbersSymbols(slider_value.value);
+     password_code.textContent = lowercaseNumbersSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     }
     
     else if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked) {
-     password_code.innerHTML = uppercaseLowercaseNumbers(slider_value.value);
+     password_code.textContent = uppercaseLowercaseNumbers(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     }
 
     else if (btn_uppercase.checked && btn_lowercase.checked) {
-     password_code.innerHTML = uppercaseAndLowercase(slider_value.value);
+     password_code.textContent = uppercaseAndLowercase(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked && btn_numbers.checked) {
-     password_code.innerHTML = uppercaseAndNumbers(slider_value.value);
+     password_code.textContent = uppercaseAndNumbers(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked && btn_symbols.checked) {
-     password_code.innerHTML = uppercaseAndSymbols(slider_value.value);
+     password_code.textContent = uppercaseAndSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_lowercase.checked && btn_numbers.checked) {
-     password_code.innerHTML = lowercaseAndNumbers(slider_value.value);
+     password_code.textContent = lowercaseAndNumbers(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_lowercase.checked && btn_symbols.checked) {
-     password_code.innerHTML = lowercaseAndSymbols(slider_value.value);
+     password_code.textContent = lowercaseAndSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_numbers.checked && btn_symbols.checked) {
-     password_code.innerHTML = numbersAndSymbols(slider_value.value);
+     password_code.textContent = numbersAndSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked) {
-     password_code.innerHTML = uppercase(slider_value.value);
+     password_code.textContent = uppercase(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
      
     } else if (btn_lowercase.checked) {
-     password_code.innerHTML = lowercase(slider_value.value);
+     password_code.textContent = lowercase(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_numbers.checked) {
-     password_code.innerHTML = numbers(slider_value.value)
+     password_code.textContent = numbers(slider_value.value)
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_symbols.checked) {
-     password_code.innerHTML = symbols(slider_value.value)
+     password_code.textContent = symbols(slider_value.value)
      password_code.style.color = "var(--grey-200-)";
 
     } 
@@ -330,11 +330,9 @@ function uppercaseLowercaseNumbersSymbols(length) {
   copy_message.style.display = "none";
   const copy_btn = document.querySelector(".copy-btn");
 
-   copy_btn.addEventListener("click", () => {
-    const password_code_array = password_code.innerHTML;
+  copy_btn.addEventListener("click", () => {
+    const password_code_array = password_code.textContent;
     iconCopy(password_code_array);
-    // navigator.clipboard.writeText(password_code_array);
-
    })
 
   async function iconCopy(text) {
