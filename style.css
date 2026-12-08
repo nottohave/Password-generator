@@ -73,6 +73,11 @@
      cursor: pointer;
     }
 
+    .copy-btn {
+     background-color: transparent;
+     border: none;
+    }
+
     .character-length {
      display: flex;
      flex-direction: column;
