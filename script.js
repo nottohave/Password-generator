@@ -326,9 +326,11 @@ function uppercaseLowercaseNumbersSymbols(length) {
 
   })
 
-  const icon_copy = document.querySelector(".icon-copy");
+  const copy_message = document.querySelector(".copy-message");
+  copy_message.style.display = "none";
+  const copy_btn = document.querySelector(".copy-btn");
 
-   icon_copy.addEventListener("click", () => {
+   copy_btn.addEventListener("click", () => {
     const password_code_array = password_code.innerHTML;
     iconCopy(password_code_array);
     // navigator.clipboard.writeText(password_code_array);
@@ -338,7 +340,12 @@ function uppercaseLowercaseNumbersSymbols(length) {
   async function iconCopy(text) {
     try {
       await navigator.clipboard.writeText(text);
-      icon_copy.style.color = "var(--yellow-300-)";
+      copy_btn.style.color = "var(--yellow-300-)";
+      copy_message.style.display = "unset";
+      setTimeout(() => {
+        copy_btn.style.color = "white";
+        copy_message.style.display = "none";
+      }, 1000);
     } catch (err) {
       console.error("Failed to copy text: ", err);
     }

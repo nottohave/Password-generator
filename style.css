@@ -78,6 +78,12 @@
      border: none;
     }
 
+    .copy-message {
+     font-size: 16px;
+     line-height: 20px;
+     color: white;
+    }
+
     .character-length {
      display: flex;
      flex-direction: column;
