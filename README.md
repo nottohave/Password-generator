@@ -32,6 +32,7 @@ Users should be able to:
 ### Screenshot
 
 ![](./Screenshot%202026-11-18%20at%2017-24-02%20Frontend%20Mentor%20Password%20generator%20app.png)
+![](./Screenshot2.png)
 
 
 ### Links
