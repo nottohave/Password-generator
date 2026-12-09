@@ -1,7 +1,5 @@
-
-
-document.addEventListener('DOMContentLoaded', () => {
-  const btn_uppercase = document.getElementById("uppercase-letter");
+document.addEventListener("DOMContentLoaded", () => {
+  const btn_uppercase = document.querySelector("#uppercase-letter");
   const meter_1 = document.querySelector(".meter-1");
 
   const btn_lowercase = document.getElementById("lowercase-letter");
@@ -15,19 +13,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const medium = document.querySelector(".medium");
 
-  function uppercase(length) {
   const uppercase = "ASDFGHJKLQWERTYUIOPZXCVBNM";
+  const lowercase = "asdfghjklqwertyuiopzxcvbnm";
+  const numbers = "1234567890";  
+  const symbols = "~!@#$%^&*()-=+_[]{}\|;:'<>?,./";
+
+
+  function passwordUppercase(length) {
   let result = "";
   for (let i = 0; i < length; i++) {
     const randomIndex = Math.floor(Math.random() * uppercase.length);
     result = result + uppercase[randomIndex];
   }
-
- return result
+   return result
 }
 
-  function lowercase(length) {
-  const lowercase = "asdfghjklqwertyuiopzxcvbnm";
+  function passwordLowercase(length) {
   let result = "";
   for (let i = 0; i < length; i++) {
     const lowercaseIndex = Math.floor(Math.random() * lowercase.length);
@@ -37,8 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
  return result
 }
 
-  function numbers(length) {
-  const numbers = "1234567890";  
+  function passwordNumbers(length) {
   let result = "";
   for (let i = 0; i < length; i++) {
     const numbersIndex = Math.floor(Math.random() * numbers.length);
@@ -48,8 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
  return result
 }
 
-  function symbols(length) {
-  const symbols = "~!@#$%^&*()-=+_[]{}\|;:'<>?,./";
+  function passwordSymbols(length) {
   let result = "";
   for (let i = 0; i < length; i++) {
     const symbolsIndex = Math.floor(Math.random() * symbols.length);
@@ -59,9 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
  return result
 }
 
-  function uppercaseAndLowercase(length) {
-    const uppercase = "ASDFGHJKLQWERTYUIOPZXCVBNM";
-    const lowercase = "asdfghjklqwertyuiopzxcvbnm";
+  function passwordUppercaseAndLowercase(length) {
 
     let result = "";
     for (let i = 0; i < length; i++) {
@@ -73,9 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 }
 
-  function uppercaseAndNumbers(length) {
-    const uppercase = "ASDFGHJKLQWERTYUIOPZXCVBNM";
-    const numbers = "1234567890";
+  function passwordUppercaseAndNumbers(length) {
 
     let result = "";
     for (let i = 0; i < length; i++) {
@@ -87,9 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 }
 
-  function uppercaseAndSymbols(length) {
-    const uppercase = "ASDFGHJKLQWERTYUIOPZXCVBNM";
-    const symbols = "~!@#$%^&*()-=+_[]{}\|;:'<>?,./";
+  function passwordUppercaseAndSymbols(length) {
 
     let result = "";
     for (let i = 0; i < length; i++) {
@@ -101,9 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 }
 
-  function lowercaseAndNumbers(length) {
-   const lowercase = "asdfghjklqwertyuiopzxcvbnm";
-   const numbers = "1234567890";
+  function passwordLowercaseAndNumbers(length) {
 
     let result = "";
     for (let i = 0; i < length; i++) {
@@ -115,9 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 }
 
-  function lowercaseAndSymbols(length) {
-   const lowercase = "asdfghjklqwertyuiopzxcvbnm";
-   const symbols = "~!@#$%^&*()-=+_[]{}\|;:'<>?,./";
+  function passwordLowercaseAndSymbols(length) {
 
    let result = "";
    for (let i = 0; i < length; i++) {
@@ -129,9 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 }
 
-  function numbersAndSymbols(length) {
-   const numbers = "1234567890";
-   const symbols = "~!@#$%^&*()-=+_[]{}\|;:'<>?,./";
+  function passwordNumbersAndSymbols(length) {
 
    let result = "";
    for (let i = 0; i < length; i++) {
@@ -143,10 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 }
 
-  function uppercaseLowercaseNumbers(length) {
-   const lowercase = "asdfghjklqwertyuiopzxcvbnm";
-   const uppercase = "ASDFGHJKLQWERTYUIOPZXCVBNM";
-   const numbers = "1234567890";
+  function passwordUppercaseLowercaseNumbers(length) {
 
    let result = "";
    for (let i = 0; i < length; i++) {
@@ -160,11 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 }
 
-  function lowercaseNumbersSymbols(length) {
-   const lowercase = "asdfghjklqwertyuiopzxcvbnm";
-   const numbers = "1234567890";
-   const symbols = "~!@#$%^&*()-=+_[]{}\|;:'<>?,./";
-
+  function passwordLowercaseNumbersSymbols(length) {
    let result = "";
    for (let i = 0; i < length; i++) {
       const lowercaseIndex = Math.floor(Math.random() * lowercase.length);
@@ -177,11 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 }
 
-function uppercaseLowercaseNumbersSymbols(length) {
- const lowercase = "asdfghjklqwertyuiopzxcvbnm";
- const uppercase = "ASDFGHJKLQWERTYUIOPZXCVBNM";
- const numbers = "1234567890";
- const symbols = "~!@#$%^&*()-=+_[]{}\|;:'<>?,./";
+function passwordUppercaseLowercaseNumbersSymbols(length) {
 
 
  let result = "";
@@ -204,14 +180,14 @@ function uppercaseLowercaseNumbersSymbols(length) {
 }
 
 
-  btn_uppercase.addEventListener("change" , (event) => {
+btn_uppercase.addEventListener("change" , (event) => {
 
-   if (btn_uppercase.checked) {
-    meter_1.style.background = "var(--yellow-300-)"
-   } else {
-    meter_1.style.background = ""
-   }
-  })
+  if (btn_uppercase.checked) {
+  meter_1.style.background = "var(--yellow-300-)"
+  } else {
+  meter_1.style.background = ""
+  }
+})
 
   btn_lowercase.addEventListener("change" , (event) => {
 
@@ -269,57 +245,57 @@ function uppercaseLowercaseNumbersSymbols(length) {
     }
     
     if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
-     password_code.textContent = uppercaseLowercaseNumbersSymbols(slider_value.value);
+     password_code.textContent = passwordUppercaseLowercaseNumbersSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
-     password_code.textContent = lowercaseNumbersSymbols(slider_value.value);
+     password_code.textContent = passwordLowercaseNumbersSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     }
     
     else if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked) {
-     password_code.textContent = uppercaseLowercaseNumbers(slider_value.value);
+     password_code.textContent = passwordUppercaseLowercaseNumbers(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     }
 
     else if (btn_uppercase.checked && btn_lowercase.checked) {
-     password_code.textContent = uppercaseAndLowercase(slider_value.value);
+     password_code.textContent = passwordUppercaseAndLowercase(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked && btn_numbers.checked) {
-     password_code.textContent = uppercaseAndNumbers(slider_value.value);
+     password_code.textContent = passwordUppercaseAndNumbers(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked && btn_symbols.checked) {
-     password_code.textContent = uppercaseAndSymbols(slider_value.value);
+     password_code.textContent = passwordUppercaseAndSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_lowercase.checked && btn_numbers.checked) {
-     password_code.textContent = lowercaseAndNumbers(slider_value.value);
+     password_code.textContent = passwordLowercaseAndNumbers(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_lowercase.checked && btn_symbols.checked) {
-     password_code.textContent = lowercaseAndSymbols(slider_value.value);
+     password_code.textContent = passwordLowercaseAndSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_numbers.checked && btn_symbols.checked) {
-     password_code.textContent = numbersAndSymbols(slider_value.value);
+     password_code.textContent = passwordNumbersAndSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked) {
-     password_code.textContent = uppercase(slider_value.value);
+     password_code.textContent = passwordUppercase(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
      
     } else if (btn_lowercase.checked) {
-     password_code.textContent = lowercase(slider_value.value);
+     password_code.textContent = passwordLowercase(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_numbers.checked) {
-     password_code.textContent = numbers(slider_value.value)
+     password_code.textContent = passwordNumbers(slider_value.value)
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_symbols.checked) {
-     password_code.textContent = symbols(slider_value.value)
+     password_code.textContent = passwordSymbols(slider_value.value)
      password_code.style.color = "var(--grey-200-)";
 
     } 
@@ -348,10 +324,4 @@ function uppercaseLowercaseNumbersSymbols(length) {
       console.error("Failed to copy text: ", err);
     }
   } 
-
-
-  
-
-
-
-});
+})
