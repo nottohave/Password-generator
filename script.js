@@ -254,71 +254,73 @@ function checkStrength() {
 
   slider_value.addEventListener("input", (event) => {
    const zero = document.querySelector(".zero");
-   zero.textContent = slider_value.value;
+   zero.textContent = parseInt(slider_value.value);
    const slider_length = zero.textContent;
 
    return slider_length;
   })
 
+  const slider_length = parseInt(slider_value.value);
+
   btn_generate.addEventListener("click", (event) => {
-    if (parseInt(slider_value.value) === 0) {
+    if (slider_length === 0) {
      alert("Please select a character length greater than 0");
     }
     if (btn_uppercase.checked && btn_numbers.checked && btn_symbols.checked) {
-     password_code.textContent = passwordUppercaseNumbersSymbols(slider_value.value);
+     password_code.textContent = passwordUppercaseNumbersSymbols(slider_length);
      password_code.style.color = "var(--grey-200-)";
     } else if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
-     password_code.textContent = passwordUppercaseLowercaseNumbersSymbols(slider_value.value);
+     password_code.textContent = passwordUppercaseLowercaseNumbersSymbols(slider_length);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
-     password_code.textContent = passwordLowercaseNumbersSymbols(slider_value.value);
+     password_code.textContent = passwordLowercaseNumbersSymbols(slider_length);
      password_code.style.color = "var(--grey-200-)";
     }
     
     else if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked) {
-     password_code.textContent = passwordUppercaseLowercaseNumbers(slider_value.value);
+     password_code.textContent = passwordUppercaseLowercaseNumbers(slider_length);
      password_code.style.color = "var(--grey-200-)";
     }
 
     else if (btn_uppercase.checked && btn_lowercase.checked) {
-     password_code.textContent = passwordUppercaseAndLowercase(slider_value.value);
+     password_code.textContent = passwordUppercaseAndLowercase(slider_length);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked && btn_numbers.checked) {
-     password_code.textContent = passwordUppercaseAndNumbers(slider_value.value);
+     password_code.textContent = passwordUppercaseAndNumbers(slider_length);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked && btn_symbols.checked) {
-     password_code.textContent = passwordUppercaseAndSymbols(slider_value.value);
+     password_code.textContent = passwordUppercaseAndSymbols(slider_length);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_lowercase.checked && btn_numbers.checked) {
-     password_code.textContent = passwordLowercaseAndNumbers(slider_value.value);
+     password_code.textContent = passwordLowercaseAndNumbers(slider_length);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_lowercase.checked && btn_symbols.checked) {
-     password_code.textContent = passwordLowercaseAndSymbols(slider_value.value);
+     password_code.textContent = passwordLowercaseAndSymbols(slider_length);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_numbers.checked && btn_symbols.checked) {
-     password_code.textContent = passwordNumbersAndSymbols(slider_value.value);
+     password_code.textContent = passwordNumbersAndSymbols(slider_length);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_uppercase.checked) {
-     password_code.textContent = passwordUppercase(slider_value.value);
+     password_code.textContent = passwordUppercase(slider_length);
      password_code.style.color = "var(--grey-200-)";
      
     } else if (btn_lowercase.checked) {
-     password_code.textContent = passwordLowercase(slider_value.value);
+     password_code.textContent = passwordLowercase(slider_length);
      password_code.style.color = "var(--grey-200-)";
     
     } else if (btn_numbers.checked) {
-     password_code.textContent = passwordNumbers(slider_value.value)
+     password_code.textContent = passwordNumbers(slider_length);
      password_code.style.color = "var(--grey-200-)";
 
     } else if (btn_symbols.checked) {
-     password_code.textContent = passwordSymbols(slider_value.value)
+     password_code.textContent = passwordSymbols(slider_length);
      password_code.style.color = "var(--grey-200-)";
 
     } 
