@@ -180,14 +180,15 @@ function passwordUppercaseLowercaseNumbersSymbols(length) {
 }
 
 
-btn_uppercase.addEventListener("change" , (event) => {
+  btn_uppercase.addEventListener("change" , (event) => {
 
-  if (btn_uppercase.checked) {
-  meter_1.style.background = "var(--yellow-300-)"
-  } else {
-  meter_1.style.background = ""
-  }
-})
+    if (btn_uppercase.checked) {
+    meter_1.style.background = "var(--yellow-300-)"
+    } else {
+    meter_1.style.background = ""
+    }
+    checkStrength();
+  })
 
   btn_lowercase.addEventListener("change" , (event) => {
 
@@ -196,23 +197,19 @@ btn_uppercase.addEventListener("change" , (event) => {
    } else {
     meter_2.style.background = ""
    }
+   checkStrength();
   })
 
   btn_numbers.addEventListener("change" , (event) => {
 
-   if (btn_numbers.checked) {
-    meter_3.style.background = "var(--yellow-300-)"
-   } else {
-    meter_3.style.background = ""
-   }
-
-    if (btn_lowercase.checked && btn_uppercase.checked && btn_numbers.checked ) {
-      medium.style.display = "unset";
+    if (btn_numbers.checked) {
+      meter_3.style.background = "var(--yellow-300-)"
     } else {
-     medium.style.display = "none";
+      meter_3.style.background = ""
     }
 
-  })
+    checkStrength();
+   })
 
   btn_symbols.addEventListener("change" , (event) => {
 
@@ -221,9 +218,25 @@ btn_uppercase.addEventListener("change" , (event) => {
    } else {
     meter_4.style.background = ""
    }
-
-
+    checkStrength();
   })
+
+function checkStrength() {
+
+  if (btn_lowercase.checked && btn_uppercase.checked && btn_numbers.checked ) {
+    medium.style.display = "flex";
+  } else if (btn_lowercase.checked && btn_uppercase.checked && btn_symbols.checked) {
+    medium.style.display = "flex";
+  } else if (btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
+    medium.style.display = "flex";
+  } else if (btn_uppercase.checked && btn_numbers.checked && btn_symbols.checked) {
+    medium.style.display = "flex";
+  } else {
+    medium.style.display = "none";
+  }
+}
+ 
+
 
   const btn_generate = document.querySelector(".generate-btn");
   const password_code = document.querySelector(".password-code");
