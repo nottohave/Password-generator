@@ -157,18 +157,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
 }
 
+function passwordUppercaseNumbersSymbols(length) {
+  let result = "";
+  for (let i = 0; i < length; i++) {
+    const uppercaseIndex = Math.floor(Math.random() * uppercase.length);
+    const numbersIndex = Math.floor(Math.random() * numbers.length);
+    const symbolsIndex = Math.floor(Math.random() * symbols.length);
+
+    result = result + uppercase[uppercaseIndex] + numbers[numbersIndex] + symbols[symbolsIndex]
+  }
+
+ return result.slice(0, length);
+ }
+
 function passwordUppercaseLowercaseNumbersSymbols(length) {
-
-
  let result = "";
  
  for (let i = 0; i < length; i++) {
   const lowercaseIndex = Math.floor(Math.random() * lowercase.length);
-
   const uppercaseIndex = Math.floor(Math.random() * uppercase.length);
-
   const numbersIndex = Math.floor(Math.random() * numbers.length);
-
   const symbolsIndex = Math.floor(Math.random() * symbols.length)
 
   result = result + uppercase[uppercaseIndex] + lowercase[lowercaseIndex]+ numbers[numbersIndex] + symbols[symbolsIndex];
@@ -253,11 +261,13 @@ function checkStrength() {
   })
 
   btn_generate.addEventListener("click", (event) => {
-    if (slider_value.value == 0) {
+    if (parseInt(slider_value.value) === 0) {
      alert("Please select a character length greater than 0");
     }
-    
-    if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
+    if (btn_uppercase.checked && btn_numbers.checked && btn_symbols.checked) {
+     password_code.textContent = passwordUppercaseNumbersSymbols(slider_value.value);
+     password_code.style.color = "var(--grey-200-)";
+    } else if (btn_uppercase.checked && btn_lowercase.checked && btn_numbers.checked && btn_symbols.checked) {
      password_code.textContent = passwordUppercaseLowercaseNumbersSymbols(slider_value.value);
      password_code.style.color = "var(--grey-200-)";
 
