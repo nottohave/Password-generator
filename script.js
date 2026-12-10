@@ -244,8 +244,6 @@ function checkStrength() {
   }
 }
  
-
-
   const btn_generate = document.querySelector(".generate-btn");
   const password_code = document.querySelector(".password-code");
 
