@@ -260,8 +260,8 @@ function checkStrength() {
 
 
   btn_generate.addEventListener("click", (event) => {
-    if (slider_value.value == "0") {
-     console.log("Please select a character length greater than 0");
+    if (slider_value.value === "0") {
+      alert("Please enter a value greater than 0");
     }
     if (btn_uppercase.checked && btn_numbers.checked && btn_symbols.checked) {
      password_code.textContent = passwordUppercaseNumbersSymbols(slider_value.value);
